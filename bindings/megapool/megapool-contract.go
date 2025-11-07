@@ -349,9 +349,9 @@ func (mp *megapoolV1) GetUserCapital(opts *bind.CallOpts) (*big.Int, error) {
 
 func (mp *megapoolV1) CalculatePendingRewards(opts *bind.CallOpts) (RewardSplit, error) {
 	rewardSplits := new(RewardSplit)
-	if err := mp.Contract.Call(opts, rewardSplits, "calculatePendingRewards"); err != nil {
-		return RewardSplit{}, fmt.Errorf("error calculating the pending rewards for megapool %s: %w", mp.Address.Hex(), err)
-	}
+	// if err := mp.Contract.Call(opts, rewardSplits, "calculatePendingRewards"); err != nil {
+	// 	return RewardSplit{}, fmt.Errorf("error calculating the pending rewards for megapool %s: %w", mp.Address.Hex(), err)
+	// }
 	return *rewardSplits, nil
 }
 

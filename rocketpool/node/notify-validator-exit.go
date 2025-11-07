@@ -188,6 +188,7 @@ func (t *notifyValidatorExit) createExitProof(rp *rocketpool.RocketPool, mp mega
 	// Get the gas limit
 	gasInfo, err := megapool.EstimateNotifyExitGas(rp, mp.GetAddress(), validatorId, slotTimestamp, validatorProof, slotProof, opts)
 	if err != nil {
+		t.log.Printlnf("Error estimating gas for Notify Exit %v", err)
 		return err
 	}
 	gas := big.NewInt(int64(gasInfo.SafeGasLimit))

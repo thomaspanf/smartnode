@@ -14,7 +14,6 @@ import (
 	prdeposit "github.com/prysmaticlabs/prysm/v5/contracts/deposit"
 	ethpb "github.com/prysmaticlabs/prysm/v5/proto/prysm/v1alpha1"
 	"github.com/rocket-pool/smartnode/bindings/megapool"
-	"github.com/rocket-pool/smartnode/bindings/network"
 	"github.com/rocket-pool/smartnode/bindings/node"
 	"github.com/rocket-pool/smartnode/bindings/rocketpool"
 	"github.com/rocket-pool/smartnode/bindings/settings/protocol"
@@ -310,19 +309,19 @@ func GetNodeMegapoolDetails(rp *rocketpool.RocketPool, bc beacon.Client, nodeAcc
 	if err != nil {
 		return api.MegapoolDetails{}, err
 	}
-	// Don't calculate the revenue split if there are no staked validators
-	if details.LastDistributionTime != 0 {
-		wg.Go(func() error {
-			var err error
-			details.RevenueSplit, err = network.CalculateSplit(rp, details.LastDistributionTime, nil)
-			return err
-		})
-	}
-	wg.Go(func() error {
-		var err error
-		details.NodeShare, err = network.GetCurrentNodeShare(rp, nil)
-		return err
-	})
+	// // Don't calculate the revenue split if there are no staked validators
+	// if details.LastDistributionTime != 0 {
+	// 	wg.Go(func() error {
+	// 		var err error
+	// 		details.RevenueSplit, err = network.CalculateSplit(rp, details.LastDistributionTime, nil)
+	// 		return err
+	// 	})
+	// }
+	// wg.Go(func() error {
+	// 	var err error
+	// 	details.NodeShare, err = network.GetCurrentNodeShare(rp, nil)
+	// 	return err
+	// })
 	wg.Go(func() error {
 		var err error
 		details.NodeDebt, err = mega.GetDebt(nil)
